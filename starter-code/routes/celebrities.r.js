@@ -21,9 +21,9 @@ router.get("/celebrities/new", (req, res, next) => res.render("celebrities/new")
 
 router.post('/celebrities/new', (req, res, next) => {
     console.log('hola');
-    
+
     const {name, occ, catchPhrase } = req.body
-    
+
     Celebrity.create({name, occ, catchPhrase })
     .then(() => res.redirect('/celebrities'))
     .catch(err => {
@@ -46,7 +46,7 @@ router.post('/:id/delete', (req, res, next) => {
 
     const {name, occ, catchPhrase } = req.body
 
-    Celebrity.findByIdAndRemove(req.params.id, {name, occ, catchPhrase })
+    Celebrity.findByIdAndDelete(req.params.id, {name, occ, catchPhrase })
     .then(celebUpdt => res.redirect(`/celebrities`))
     .catch(err => {
         next()

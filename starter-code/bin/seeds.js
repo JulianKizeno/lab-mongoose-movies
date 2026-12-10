@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const Celebrity = require('../models/celebrity')
 const Movie     = require('../models/movie')
 const dbName = "mongoose-Movies-Exercise";
-mongoose.connect(`mongodb://localhost/${dbName}`, { useNewUrlParser: true, useUnifiedTopology: true });
+mongoose.connect(process.env.MONGODB_URI || `mongodb://localhost/${dbName}`, {  });
 
 // const celebrities = [
 //     {
@@ -28,23 +28,23 @@ mongoose.connect(`mongodb://localhost/${dbName}`, { useNewUrlParser: true, useUn
 //         console.log(`${theCelebrities.length} Celebrities created!`)
 //         mongoose.connection.close();
 //     })
-//     .catch(err => console.log(`An error ocurred: ${err}`))   
+//     .catch(err => console.log(`An error ocurred: ${err}`))
 
 
 
 const movies = [
     {
-        title: "Avatar",  
+        title: "Avatar",
         genre: 'Adventure',
         plot: 'Año 2154. Jake Sully (Sam Worthington), un ex-marine condenado a vivir en una silla de ruedas, sigue siendo, a pesar de ello, un auténtico guerrero. Precisamente por ello ha sido designado para ir a Pandora, donde algunas empresas están extrayendo un mineral extraño que podría resolver la crisis energética de la Tierra.'
     },
     {
-        title: "Avatar",  
+        title: "Avatar",
         genre: 'Adventure',
         plot: 'Año 2154. Jake Sully (Sam Worthington), un ex-marine condenado a vivir en una silla de ruedas, sigue siendo, a pesar de ello, un auténtico guerrero. Precisamente por ello ha sido designado para ir a Pandora, donde algunas empresas están extrayendo un mineral extraño que podría resolver la crisis energética de la Tierra.'
     },
     {
-        title: "Avatar",  
+        title: "Avatar",
         genre: 'Adventure',
         plot: 'Año 2154. Jake Sully (Sam Worthington), un ex-marine condenado a vivir en una silla de ruedas, sigue siendo, a pesar de ello, un auténtico guerrero. Precisamente por ello ha sido designado para ir a Pandora, donde algunas empresas están extrayendo un mineral extraño que podría resolver la crisis energética de la Tierra.'
     },
