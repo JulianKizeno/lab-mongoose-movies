@@ -1,16 +1,16 @@
-# Security review — 2026-11-14
+# Security review — 2026-12-10
 
-This is a partial remediation, not a certification that the repository is free of vulnerabilities. Changes remain in a draft pull request pending review.
+This updates the existing security PR. These changes have not been merged into the default branch. OSV advisory ranges were matched locally against lockfiles; no dependency inventory was uploaded to npm. Counts are advisory matches per package path, including development dependencies, not unique CVEs. High/moderate/low findings remain.
 
-## starter-code
+## lab-mongoose-movies/starter-code
 
-npm findings before: {"info": 0, "low": 0, "moderate": 10, "high": 21, "critical": 4, "total": 35}. After remediation: {"info": 0, "low": 0, "moderate": 1, "high": 0, "critical": 0, "total": 1}.
-Counts refer to dependency findings in this project, including development dependencies. Projects without a committed lockfile were first resolved to create an auditable baseline.
+Critical matches: 1 → 0. Remaining counts: {"MODERATE": 1}.
+Updates: mongoose.
 
-Application startup and HTTP rendering smoke check: PASS.
+- Resolved `mongodb` match: https://github.com/advisories/GHSA-qmhq-mh7j-xr7c
 
-### Remaining advisories
+Application startup/HTTP/MongoDB check: PASS.
 
-- `hbs`: moderate; no fix offered by npm. https://github.com/advisories/GHSA-7f5c-rpf4-86p8
+Runtime: Node >=20.19.0. Mongoose 9 uses the corrected MongoDB driver; removed connection options and callback/removal APIs have been migrated. Test against a development database before deployment.
 
-Do not treat compatible lockfile updates as completion of the framework migrations above.
+Validation uses npm installs with --ignore-scripts --legacy-peer-deps --no-audit. Legacy web builds use Node.js 24 and NODE_OPTIONS=--openssl-legacy-provider. Private applications are tested without publishing inventory data. Browser E2E, signed native releases and real external email/API delivery are not certified.

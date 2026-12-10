@@ -21,9 +21,9 @@ router.get("/new", (req, res, next) => res.render("movies/new"))
 
 router.post('/new', (req, res, next) => {
     console.log('hola');
-    
+
     const {title, genre, plot } = req.body
-    
+
     Movie.create({title, genre, plot })
     .then(() => res.redirect('/movies'))
     .catch(err => {
@@ -38,7 +38,7 @@ router.post('/:id/delete', (req, res, next) => {
 
     const {title, genre, plot } = req.body
 
-    Movie.findByIdAndRemove(req.params.id, {title, genre, plot })
+    Movie.findByIdAndDelete(req.params.id, {title, genre, plot })
     .then(movieUpdt => res.redirect(`/movies`))
     .catch(err => {
         next()
